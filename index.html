@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>vipcong816 · Agent Engineer</title>
+  <meta name="description" content="vipcong816，Agent Engineer。公开工作：agent 评测与基准、agent 蒸馏，以及把具体流程接成 MCP。">
+  <meta name="theme-color" content="#f3efe6">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='4' fill='%23171412'/%3E%3Cpath d='M8 17.5 L13.2 22.5 L24 10' fill='none' stroke='%23f3efe6' stroke-width='2.4' stroke-linecap='square'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Instrument+Serif&family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #f3efe6;
+      --ink: #171412;
+      --muted: #5c564c;
+      --line: #d5cec2;
+      --rule: #171412;
+      --accent: #8d3b16;
+      --focus: #8d3b16;
+      --max: 68rem;
+    }
+
+    * { box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: "Noto Sans SC", "PingFang SC", "Microsoft YaHei", sans-serif;
+      font-size: 1.0625rem;
+      line-height: 1.7;
+      text-rendering: optimizeLegibility;
+    }
+
+    a { color: inherit; }
+
+    .skip {
+      position: absolute;
+      left: 1rem;
+      top: -4rem;
+      background: var(--ink);
+      color: var(--bg);
+      padding: 0.5rem 0.75rem;
+      z-index: 2;
+    }
+
+    .skip:focus { top: 1rem; }
+
+    .page {
+      max-width: var(--max);
+      margin: 0 auto;
+      padding: 1.25rem 1.25rem 4.5rem;
+    }
+
+    .top {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 1rem;
+      padding-bottom: 0.85rem;
+      border-bottom: 1px solid var(--ink);
+      font-family: "IBM Plex Mono", ui-monospace, monospace;
+      font-size: 0.75rem;
+      letter-spacing: 0.04em;
+      color: var(--muted);
+    }
+
+    .top a {
+      color: var(--ink);
+      text-decoration: none;
+      border-bottom: 1px solid transparent;
+    }
+
+    .top a:hover { border-bottom-color: var(--ink); }
+
+    .ruler {
+      height: 14px;
+      margin: 0 0 2.5rem;
+      background:
+        repeating-linear-gradient(90deg, var(--ink) 0 1px, transparent 1px 8px);
+      mask-image: linear-gradient(#000 0 0);
+      opacity: 0.85;
+    }
+
+    .ruler span {
+      display: block;
+      height: 14px;
+      background: repeating-linear-gradient(90deg, var(--ink) 0 1px, transparent 1px 80px);
+    }
+
+    .kicker {
+      margin: 0 0 0.6rem;
+      font-family: "IBM Plex Mono", ui-monospace, monospace;
+      font-size: 0.78rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--accent);
+    }
+
+    h1 {
+      margin: 0;
+      font-family: "Instrument Serif", "Iowan Old Style", "Palatino Linotype", serif;
+      font-weight: 400;
+      font-size: clamp(3.2rem, 9vw, 6.4rem);
+      line-height: 0.9;
+      letter-spacing: -0.03em;
+    }
+
+    .role {
+      margin: 0.85rem 0 0;
+      font-family: "Instrument Serif", "Iowan Old Style", serif;
+      font-size: clamp(1.7rem, 3vw, 2.35rem);
+      font-weight: 400;
+      line-height: 1.15;
+    }
+
+    .intro {
+      max-width: 40rem;
+      margin: 1.75rem 0 0;
+    }
+
+    .intro p { margin: 0 0 0.9rem; }
+
+    .intro p:last-child { margin-bottom: 0; }
+
+    .work {
+      margin-top: 3.25rem;
+    }
+
+    .work h2 {
+      margin: 0 0 0.25rem;
+      font-size: 0.78rem;
+      font-weight: 500;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      font-family: "IBM Plex Mono", ui-monospace, monospace;
+    }
+
+    ol {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      border-top: 1px solid var(--ink);
+    }
+
+    li { border-bottom: 1px solid var(--line); }
+
+    .item {
+      display: grid;
+      grid-template-columns: 3.2rem 1fr;
+      gap: 0.5rem 1.25rem;
+      padding: 1.35rem 0.15rem 1.4rem;
+      text-decoration: none;
+      color: inherit;
+    }
+
+    .item:hover .name,
+    .item:focus-visible .name { color: var(--accent); }
+
+    .index {
+      font-family: "IBM Plex Mono", ui-monospace, monospace;
+      font-size: 0.78rem;
+      color: var(--muted);
+      padding-top: 0.35rem;
+    }
+
+    .name {
+      margin: 0;
+      font-size: 1.35rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      line-height: 1.3;
+    }
+
+    .en {
+      display: block;
+      margin-top: 0.15rem;
+      font-family: "IBM Plex Mono", ui-monospace, monospace;
+      font-size: 0.78rem;
+      font-weight: 400;
+      letter-spacing: 0;
+      color: var(--muted);
+    }
+
+    .blurb {
+      grid-column: 2;
+      margin: 0;
+      max-width: 40rem;
+      color: var(--ink);
+    }
+
+    .url {
+      grid-column: 2;
+      font-family: "IBM Plex Mono", ui-monospace, monospace;
+      font-size: 0.78rem;
+      color: var(--accent);
+      overflow-wrap: anywhere;
+    }
+
+    .foot a { color: var(--ink); }
+
+    .foot {
+      display: flex;
+      justify-content: space-between;
+      gap: 1rem;
+      margin-top: 2rem;
+      font-family: "IBM Plex Mono", ui-monospace, monospace;
+      font-size: 0.75rem;
+      color: var(--muted);
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--focus);
+      outline-offset: 3px;
+    }
+
+    @media (max-width: 640px) {
+      .page { padding: 1rem 1rem 3rem; }
+      .ruler { margin-bottom: 1.75rem; }
+      .item {
+        grid-template-columns: 2.4rem 1fr;
+        gap: 0.35rem 0.75rem;
+      }
+      .name { font-size: 1.15rem; }
+      .foot { flex-direction: column; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip" href="#work">跳到公开工作</a>
+  <main class="page">
+    <header>
+      <div class="top">
+        <span>vipcong816.github.io</span>
+        <a href="https://github.com/vipcong816">GitHub</a>
+      </div>
+      <div class="ruler" aria-hidden="true"><span></span></div>
+      <p class="kicker">Profile</p>
+      <h1>vipcong816</h1>
+      <p class="role">Agent Engineer</p>
+      <div class="intro">
+        <p>我是 Agent Engineer。我把 agent 当成要交付的系统来做：任务边界先写清，结果要能复核，有效做法要留下来，工具要接到具体流程上。</p>
+        <p>公开工作集中在评测、蒸馏，以及把真实操作收成 agent 可以调用的接口。</p>
+      </div>
+    </header>
+
+    <section class="work" id="work" aria-labelledby="work-heading">
+      <h2 id="work-heading">公开工作</h2>
+      <ol>
+        <li>
+          <a class="item" href="https://github.com/vipcong816/agent-evaluation-benchmark">
+            <span class="index">01</span>
+            <h3 class="name">评测与基准<span class="en">Agent Evaluation &amp; Benchmarks</span></h3>
+            <p class="blurb">整理 agent 评测方法、90 多个中外基准和已发表结果，并写成可运行的 evalkit：确定性评分、分维度评委、pass@k / pass^k。文档中英双语，更新到 2026 年 12 月。</p>
+            <span class="url">github.com/vipcong816/agent-evaluation-benchmark</span>
+          </a>
+        </li>
+        <li>
+          <a class="item" href="https://github.com/vipcong816/awesome-agent-distillation">
+            <span class="index">02</span>
+            <h3 class="name">Agent 蒸馏<span class="en">Awesome Agent Distillation</span></h3>
+            <p class="blurb">收录 2026 及之后的 agent 蒸馏工作。知识落在三处：模型参数、产物（记忆、技能、工具）、执行框架（工作流和恢复逻辑）。</p>
+            <span class="url">github.com/vipcong816/awesome-agent-distillation</span>
+          </a>
+        </li>
+        <li>
+          <a class="item" href="https://github.com/vipcong816/dy-mcp">
+            <span class="index">03</span>
+            <h3 class="name">抖音 MCP<span class="en">dy-mcp</span></h3>
+            <p class="blurb">把分享链接解析、视频上传和剪映草稿生成做成 MCP，让 agent 能调用这条内容流程，而不是停在对话里。</p>
+            <span class="url">github.com/vipcong816/dy-mcp</span>
+          </a>
+        </li>
+      </ol>
+    </section>
+
+    <footer class="foot">
+      <span>只写公开仓库里已经在做的事。</span>
+      <a href="https://github.com/vipcong816">github.com/vipcong816</a>
+    </footer>
+  </main>
+</body>
+</html>
